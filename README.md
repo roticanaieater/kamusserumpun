@@ -11,7 +11,6 @@ Beyond standardized languages, Kamus Serumpun also recognizes the diversity with
 **Repository:** https://github.com/roticanaieater/kamusserumpun
 
 [![Status](https://img.shields.io/badge/Status-In%20Development-fde401?style=flat-square&labelColor=1b242d)](https://github.com)
-[![Framework](https://img.shields.io/badge/Framework-Laravel-F05340?style=flat-square)](https://laravel.com)
 [![Focus](https://img.shields.io/badge/Focus-Nusantara%20Language%20Comparator-323a42?style=flat-square)](#overview)
 
 ---
