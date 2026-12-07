@@ -287,6 +287,15 @@ const languageMap = {
             'timugon': { name: 'Timugon', file: 'bahasa/tih.json' }
         }
     },
+    'bidayuh': {
+        name: 'Dayak Darat / Bidayuh',
+        icon: icons.placeholder,
+        dialects: {
+            'standard': { name: 'Biatah', file: 'bahasa/bth.json' },
+            'bukar': { name: 'Bukar-Sadong', file: 'bahasa/sdo.json' },
+            'ribun': { name: 'Ribun', file: 'bahasa/rir.json' }
+        }
+    },
     'bjn': { 
         name: 'Banjar', 
         icon: icons.banjar, 

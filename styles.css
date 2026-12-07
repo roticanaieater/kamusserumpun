@@ -4,14 +4,14 @@
 Base & Background Styles
 ========================================================================== */
 body {
-    background-image: url("./bg-light.png");
+    background-image: url("./bg-light.webp");
     background-size: cover;
     background-attachment: fixed;
     transition: background-image 0.3s ease;
 }
 
 .dark body {
-    background-image: url("./bg-dark.png");
+    background-image: url("./bg-dark.webp");
     background-size: cover;
 }
 
@@ -155,7 +155,6 @@ width: 3rem;
 .legend-text {
     font-size: 0.875rem;
     font-weight: 700;
-    color: #ffffff;
     letter-spacing: 0.025em;
 }
 
