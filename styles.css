@@ -1,5 +1,94 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap');
 
+:root  {
+  /* ==========================================
+FONTS
+========================================== */
+--font-sans: "Open Sans", system-ui, sans-serif;
+--font-serif: "Cormorant Garamond", serif;
+--font-jawi: "Noto Naskh Arabic", serif;
+--font-lontara: "Noto Sans Buginese", sans-serif;
+--font-jawa: "Noto Sans Javanese", sans-serif;
+
+  /* ==========================================
+     BACKGROUND IMAGE
+     ========================================== */
+  --background-image-bg-serumpun: url('bg-serumpun.png');
+
+  /* ==========================================
+     COLORS: SERUMPUN
+     ========================================== */
+  --color-serumpun-dark: #1b242d;
+  --color-serumpun-middark: #323a42;
+  --color-serumpun-yellow: #fde401;
+
+  /* ==========================================
+     COLORS: PALET ETNIS & WILAYAH
+     ========================================== */
+  /* Hijau */
+  --color-hijau-1: #17743f;
+  --color-hijau-2: #3ba167;
+  --color-hijau-3: #34cd73;
+  --color-hijau-4: #4bff93;
+  --color-hijau-5: #a8ffcb;
+
+  /* Biru */
+  --color-biru-1: #0000b0;
+  --color-biru-2: #0000ff;
+  --color-biru-3: #0055ff;
+  --color-biru-4: #00aaff;
+  --color-biru-5: #00d8ff;
+
+  /* Merah */
+  --color-merah-1: #800100;
+  --color-merah-2: #c30001;
+  --color-merah-3: #fd0002;
+  --color-merah-4: #ff5555;
+  --color-merah-5: #fcaeb3;
+
+  /* Kuning */
+  --color-kuning-1: #6f4200;
+  --color-kuning-2: #a16300;
+  --color-kuning-3: #de8900;
+  --color-kuning-4: #ffc700;
+  --color-kuning-5: #fffa00;
+
+  /* Ungu */
+  --color-ungu-1: #400068;
+  --color-ungu-2: #6a0dad;
+  --color-ungu-3: #9933ff;
+  --color-ungu-4: #bf80ff;
+  --color-ungu-5: #ebd4ff;
+
+  /* Toska */
+  --color-toska-1: #004444;
+  --color-toska-2: #007e7e;
+  --color-toska-3: #00b4b4;
+  --color-toska-4: #4de8e8;
+  --color-toska-5: #bdf7f7;
+
+  /* Oranye */
+  --color-oranye-1: #7c2500;
+  --color-oranye-2: #b83d00;
+  --color-oranye-3: #ff5e00;
+  --color-oranye-4: #ff944d;
+  --color-oranye-5: #ffd6b8;
+
+  /* Magenta */
+  --color-magenta-1: #63003b;
+  --color-magenta-2: #9e005e;
+  --color-magenta-3: #e60088;
+  --color-magenta-4: #ff5cb8;
+  --color-magenta-5: #ffc7e6;
+
+  /* Kelabu */
+  --color-kelabu-1: #1e293b;
+  --color-kelabu-2: #475569;
+  --color-kelabu-3: #64748b;
+  --color-kelabu-4: #94a3b8;
+  --color-kelabu-5: #e2e8f0;
+}
+
 /* ==========================================================================
 Base & Background Styles
 ========================================================================== */
@@ -13,6 +102,14 @@ body {
 .dark body {
     background-image: url("./bg-dark.webp");
     background-size: cover;
+}
+
+.caption, .teks-gelap {
+    color: var(--color-serumpun-dark);
+}
+
+.dark .caption, .dark .teks-gelap {
+    color: white;
 }
 
 /* ==========================================================================

@@ -39,7 +39,7 @@
     <nav class="w-full flex justify-end items-center p-4 gap-4 max-w-6xl mx-auto absolute top-0 right-0 z-50">
 
         <!-- Custom UI Language Dropdown with SVG Flags -->
-        <div class="relative group">
+        <div class="teks-gelap relative group">
             <button class="btn-glass gap-2 px-3 py-1.5 rounded-full text-sm font-semibold outline-none">
                 <span id="current-lang-icon" class="flag-sm">
                     <img src="./flag/indonesia.svg" alt="Indonesia" class="w-full h-full object-cover"
@@ -49,7 +49,7 @@
                 <i data-lucide="chevron-down" class="w-4 h-4"></i>
             </button>
 
-            <div class="absolute right-0 top-full pt-2 w-36 hidden group-hover:block z-[60]">
+            <div class="teks-gelap absolute right-0 top-full pt-2 w-36 hidden group-hover:block z-[60]">
                 <div
                     class="bg-white dark:bg-serumpun-dark rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 overflow-hidden py-1">
                     <button onclick="changeUILang('id')"
@@ -126,7 +126,7 @@
     </nav>
 
     <!-- Header Section -->
-    <header class="pt-20 pb-6 px-4 text-center">
+    <header class="pt-20 pb-6 px-4 text-center teks-gelap">
         <!-- SVG Flags Row -->
         <div class="flex justify-center gap-3 mb-6">
             <div class="header-flag">
@@ -156,7 +156,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round"
                     d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
             </svg>
-            <h1 class="text-4xl md:text-5xl font-serif font-bold tracking-tight">
+            <h1 class=" text-4xl md:text-5xl font-serif font-bold tracking-tight">
                 KAMUS <span class="font-normal dark">SERUMPUN</span>
             </h1>
         </div>
@@ -180,7 +180,7 @@
             <!-- Kotak Legenda Rumpun Bahasa -->
             <div class="w-full lg:w-72 xl:w-[290px] shrink-0 flex flex-col gap-3 lg:gap-4 lg:sticky lg:top-4 z-30">
                 <aside id="legend-box"
-                    class="w-full lg:w-72 xl:w-[290px] shrink-0 bg-serumpun-dark dark:bg-white bg-cover bg-center bg-no-repeat dark:text-serumpun-dark lg:rounded-3xl p-4 sm:p-5 lg:p-4 shadow-2xl border border-slate-800 lg:sticky lg:top-4 transition-all">
+                    class="w-full lg:w-72 xl:w-[290px] shrink-0 bg-serumpun-dark dark:bg-white bg-cover bg-center bg-no-repeat text-white dark:text-serumpun-dark lg:rounded-3xl rounded-2xl p-4 sm:p-5 lg:p-4 shadow-2xl border border-slate-800 lg:sticky lg:top-4 transition-all">
                     <div class="flex items-center justify-between pb-2.5 border-b border-white-800 mb-3.5">
                         <h2
                             class="text-2xl font-extrabold font-sans tracking-tight dark:text-serumpun-dark flex flex-col">
@@ -216,9 +216,9 @@
                             <!-- 1. Melayik-Chamik -->
                             <div class="legend-item items-center">
                                 <div class="legend-swatch">
-                                    <span style="background-color: #17743f;" title="Melayik Gelap"></span>
-                                    <span style="background-color: #34cd73;" title="Melayik Sedang"></span>
-                                    <span style="background-color: #a8ffcb;" title="Melayik Terang"></span>
+                                    <span style="background-color: var(--color-hijau-1);" title="Melayik Gelap"></span>
+                                    <span style="background-color: var(--color-hijau-2);" title="Melayik Sedang"></span>
+                                    <span style="background-color: var(--color-hijau-3);" title="Melayik Terang"></span>
                                 </div>
                                 <span id="legend-green" class="legend-text">Melayu-Chamik & Barito</span>
                             </div>
@@ -226,9 +226,12 @@
                             <!-- 2. Sumatra non-Melayu -->
                             <div class="legend-item items-start">
                                 <div class="legend-swatch mt-0.5">
-                                    <span style="background-color: #800000;" title="Sumatra Non-Melayu Gelap"></span>
-                                    <span style="background-color: #fd0002;" title="Sumatra Non-Melayu Sedang"></span>
-                                    <span style="background-color: #fcaeb3;" title="Sumatra Non-Melayu Terang"></span>
+                                    <span style="background-color: var(--color-merah-1);"
+                                        title="Sumatra Non-Melayu Gelap"></span>
+                                    <span style="background-color: var(--color-merah-3);"
+                                        title="Sumatra Non-Melayu Sedang"></span>
+                                    <span style="background-color: var(--color-merah-5);"
+                                        title="Sumatra Non-Melayu Terang"></span>
                                 </div>
                                 <div>
                                     <span id="legend-red" class="legend-text block leading-tight">Sumatra
@@ -242,9 +245,12 @@
                             <!-- 3. Nusa Tenggara -->
                             <div class="legend-item items-center">
                                 <div class="legend-swatch">
-                                    <span style="background-color: #0000b0;" title="Nusa Tenggara Gelap"></span>
-                                    <span style="background-color: #0055ff;" title="Nusa Tenggara Sedang"></span>
-                                    <span style="background-color: #00d8ff;" title="Nusa Tenggara Terang"></span>
+                                    <span style="background-color: var(--color-biru-1);"
+                                        title="Nusa Tenggara Gelap"></span>
+                                    <span style="background-color: var(--color-biru-3);"
+                                        title="Nusa Tenggara Sedang"></span>
+                                    <span style="background-color: var(--color-biru-5);"
+                                        title="Nusa Tenggara Terang"></span>
                                 </div>
                                 <span id="legend-blue" class="legend-text">Sulawesi Selatan</span>
                             </div>
@@ -252,9 +258,9 @@
                             <!-- 4. Pulau Jawa -->
                             <div class="legend-item items-center">
                                 <div class="legend-swatch">
-                                    <span style="background-color: #6f4200;" title="Jawa Gelap"></span>
-                                    <span style="background-color: #de8900;" title="Jawa Sedang"></span>
-                                    <span style="background-color: #fffa00;" title="Jawa Terang"></span>
+                                    <span style="background-color: var(--color-kuning-1);" title="Jawa Gelap"></span>
+                                    <span style="background-color: var(--color-kuning-3);" title="Jawa Sedang"></span>
+                                    <span style="background-color: var(--color-kuning-5);" title="Jawa Terang"></span>
                                 </div>
                                 <span id="legend-yellow" class="legend-text">Sunda-Jawa-Sumbawa</span>
                             </div>
@@ -264,9 +270,9 @@
                             <!-- 5. Dayak -->
                             <div class="legend-item items-center">
                                 <div class="legend-swatch">
-                                    <span style="background-color: #7c2500;" title="Dayak Gelap"></span>
-                                    <span style="background-color: #ff5e00;" title="Dayak Sedang"></span>
-                                    <span style="background-color: #ffd6b8;" title="Dayak Terang"></span>
+                                    <span style="background-color: var(--color-oranye-1);" title="Dayak Gelap"></span>
+                                    <span style="background-color: var(--color-oranye-3);" title="Dayak Sedang"></span>
+                                    <span style="background-color: var(--color-oranye-5);" title="Dayak Terang"></span>
                                 </div>
                                 <span id="legend-orange" class="legend-text">Kalimantan Pedalaman</span>
                             </div>
@@ -274,9 +280,9 @@
                             <!-- 6. Celebic (Sulawesi) -->
                             <div class="legend-item items-center">
                                 <div class="legend-swatch">
-                                    <span style="background-color: #400068;" title="Celebic Gelap"></span>
-                                    <span style="background-color: #9933ff;" title="Celebic Sedang"></span>
-                                    <span style="background-color: #ebd4ff;" title="Celebic Terang"></span>
+                                    <span style="background-color: var(--color-ungu-1);" title="Celebic Gelap"></span>
+                                    <span style="background-color: var(--color-ungu-3);" title="Celebic Sedang"></span>
+                                    <span style="background-color: var(--color-ungu-5);" title="Celebic Terang"></span>
                                 </div>
                                 <span id="legend-purple" class="legend-text">Sulawesi & Bima-Flores</span>
                             </div>
@@ -284,9 +290,12 @@
                             <!-- 7. Filipina-Sabah -->
                             <div class="legend-item items-center">
                                 <div class="legend-swatch">
-                                    <span style="background-color: #63003b;" title="Filipina-Sabah Gelap"></span>
-                                    <span style="background-color: #e60088;" title="Filipina-Sabah Sedang"></span>
-                                    <span style="background-color: #ffc7e6;" title="Filipina-Sabah Terang"></span>
+                                    <span style="background-color: var(--color-magenta-1);"
+                                        title="Filipina-Sabah Gelap"></span>
+                                    <span style="background-color: var(--color-magenta-3);"
+                                        title="Filipina-Sabah Sedang"></span>
+                                    <span style="background-color: var(--color-magenta-5);"
+                                        title="Filipina-Sabah Terang"></span>
                                 </div>
                                 <span id="legend-pink" class="legend-text">Filipina-Sabah</span>
                             </div>
@@ -294,9 +303,12 @@
                             <!-- 8. Maluku-Timor -->
                             <div class="legend-item items-center">
                                 <div class="legend-swatch">
-                                    <span style="background-color: #004444;" title="Maluku-Timor Gelap"></span>
-                                    <span style="background-color: #00b4b4;" title="Maluku-Timor Sedang"></span>
-                                    <span style="background-color: #bdf7f7;" title="Maluku-Timor Terang"></span>
+                                    <span style="background-color: var(--color-toska-1);"
+                                        title="Maluku-Timor Gelap"></span>
+                                    <span style="background-color: var(--color-toska-3);"
+                                        title="Maluku-Timor Sedang"></span>
+                                    <span style="background-color: var(--color-toska-5);"
+                                        title="Maluku-Timor Terang"></span>
                                 </div>
                                 <span id="legend-tosca" class="legend-text">Timor & Maluku</span>
                             </div>
@@ -304,9 +316,12 @@
                             <!-- 9. Halmahera-Papua -->
                             <div class="legend-item items-center">
                                 <div class="legend-swatch">
-                                    <span style="background-color: #1e293b;" title="Halmahera-Papua Gelap"></span>
-                                    <span style="background-color: #64748b;" title="Halmahera-Papua Sedang"></span>
-                                    <span style="background-color: #e2e8f0;" title="Halmahera-Papua Terang"></span>
+                                    <span style="background-color: var(--color-kelabu-1);"
+                                        title="Halmahera-Papua Gelap"></span>
+                                    <span style="background-color: var(--color-kelabu-3);"
+                                        title="Halmahera-Papua Sedang"></span>
+                                    <span style="background-color: var(--color-kelabu-5);"
+                                        title="Halmahera-Papua Terang"></span>
                                 </div>
                                 <span id="legend-grey" class="legend-text">Halmahera-Papua Barat</span>
                             </div>
@@ -365,7 +380,7 @@
             </div>
 
             <!-- Wadah Peta & Kontrol Zoom -->
-            <div class="flex-1 w-full min-w-0 relative">
+            <div class="teks-gelap flex-1 w-full min-w-0 relative">
                 <!-- Kontrol Zoom -->
                 <div class="absolute top-4 right-4 z-10 flex flex-col gap-2">
                     <button onclick="zoomMap(1.2)" class="map-ctrl-btn" title="Perbesar"><i data-lucide="plus"
@@ -978,7 +993,8 @@
                                     d="m912.1 286-.2.2-.2.1-.2.4-.1.4-.2.2-.2.2h-.2l-.5.2h-.9l-.2-.1-.1-.1h-.4l-.4.1H907l-1.4.1h-.1v.2h-.1l-.2.1-.2.1-.3-.1-.2-.1h-.3l-.2.3-.2.2-.4.3-.5.3h-.3l-.2-.1-.2-.1h-.3l-.3.2v.5l.6.4.4.2.2.1h.3l.8.1h2l.2.2h.3l.2.3.2.2v.2l1 .2 1 .3v.2l-.3.2-.4.3-.2.2h-.3l-3 .4h-1.4l-.8.4-.7.3h-.8l-.5-.2-.6-.3h-.1l-.2-.1-.3-.1h-.2l-.3-.3-.3-.3h-.8l-.3.2-.2.2h-.1l-.6.1h-.6l-1.1-.3-1.2-.3h-1.1l-.7.1-.7.2-3.3.1-3.3.1-.2.1h-.2l-.6.6-.7.5v.3l.1.3v.5l-.4 1.1-.4 1-.2.3-.4.3-.3.3h-.7l-.3-.2-.3-.1h-.4l-.4-.1h-.3l-.7.2h-.4l-.6.3-.5.4-.7.2-.6.1h-.6l-1-.1-.3-.1h-.1v.8l.3 2.8c.1 1.3 1.2 1.4 3.9 1.8s7.1-1.5 10-3.1c2.7-1.6 4.3-2.6 5.8-1s.4 3.9.1 4.7-6.3 5.8-8.4 7.6c-2 1.9-2 4.2-2.2 4.6 0 .4 1.5.3 2 2v.5l.1-.1v.2l.2-.3.2-.2.7-.4 1.2-.7.5-.4 1-.5 1-.5.2-.1.6-.8.4-.6.6-.5.6-.7-.2.1h.3v-.1s-.5-1-.5-1.5 2.1-3.7 2.3-4.3.6-1 1.4-1.3c.8-.5 1.4 1 1.7 1.3v-.2.2l.5-.2.5-.2.2-.3.1-.2.2-.7.2-.7.2-.4.2-.3.5-.3 1-.5.3-.1h.1l.2-.5v-.6l.2-.3.1-.2.5-.5.4-.4.1-.2.9-1.9.7-1.6.4-.4.4-.4.6.2.6.2q.1 0 .7-.2l.7-.2h3l.5-.3.5-.3h.6l.4-.5.4-.4h-.2.3s-1.8-.7-2.4-2.2 2.6-5.7 2.9-6.1 0-1.2 0-1.2h-1.1zm-38.8 12.7zm23.6 8.9zm-12.1 11.9z"
                                     style="fill:#ebd4ff;fill-opacity:1" />
                             </g>
-                            <path id="island-blz" class="language-region" data-lang="blz" onclick="toggleLanguage('blz')"
+                            <path id="island-blz" class="language-region" data-lang="blz"
+                                onclick="toggleLanguage('blz')"
                                 d="M913.4 286.1q.3.4 0 1.2c-.2.4-3.3 4.7-2.8 6.1.5 1.2 1.8 1.9 2.2 2.1q.2 0 .3-.2l.2-.2.7.2v-.1l.3-1 1.7-1 2-.3 1.7.7-1 2.8-2 1.2H915l-.1.1v.6l.8.5.8.6v.1l.2.3.7.8.5.6.5.3.5.3.6.2.6.1 1.4-.4.6-.6.5-.5v-.4l.3-1.7.2-1.5.1-.2.1-.3.5-.5.4-.4.2-.3v-1.6l.2-.6.3-.5-.3-.5-.2-.4v-.7h-.4l-.2-.2-.1-.2-.1-.3-.2-.2h-.2v-.5l.2-.2.2-.2-.2-.1-.2-.2-1-.4-1-.4-1.1-.6-1.1-.7-.6-.2-.7-.2-2.2-.1zm0 0z"
                                 style="fill:#93f;fill-opacity:1" />
                             <g id="island-lbw" class="language-region" data-lang="lbw" onclick="toggleLanguage('lbw')">
@@ -1052,7 +1068,7 @@
     </section>
 
     <!-- UI Controls Section -->
-    <section class="w-full max-w-6xl mx-auto px-4 mt-8">
+    <section class="teks-gelap w-full max-w-6xl mx-auto px-4 mt-8">
         <h2 id="ui-title-compare" class="text-2xl md:text-3xl font-bold text-center mb-6">Perbandingan Bahasa Pilihan
         </h2>
 
@@ -1110,7 +1126,7 @@
 
     <!-- Sticky Floating Action Bar -->
     <div
-        class="fixed bottom-6 left-0 right-0 mx-auto w-11/12 max-w-2xl bg-serumpun-dark dark:bg-serumpun-yellow backdrop-blur-md rounded-3xl shadow-2xl p-3 md:p-4 flex flex-col md:flex-row items-center justify-center md:justify-between z-[60] gap-3 md:gap-4 transition-all duration-300">
+        class="fixed bottom-6 left-0 right-0 mx-auto w-11/12 max-w-2xl bg-serumpun-dark dark:bg-serumpun-yellow text-serumpun-dark dark:text-serumpun-white backdrop-blur-md rounded-3xl shadow-2xl p-3 md:p-4 flex flex-col md:flex-row items-center justify-center md:justify-between z-[60] gap-3 md:gap-4 transition-all duration-300">
         <!-- Slot Section -->
         <div class="w-full md:w-auto flex items-center justify-center space-x-2 md:space-x-4">
             <span id="terpilih_label"
@@ -1145,7 +1161,7 @@
     </div>
 
     <!-- Bibliography / Sumber Section -->
-    <section id="sumber" class="w-full bg-slate-900 py-12 mt-auto border-t border-slate-800">
+    <section id="sumber" class="text-white w-full bg-slate-900 py-12 mt-auto border-t border-slate-800">
         <div class="max-w-4xl mx-auto px-6">
             <div class="flex items-center gap-3 mb-6 border-b border-slate-700 pb-4">
                 <i data-lucide="library" class="w-6 h-6"></i>
@@ -1216,6 +1232,14 @@
                     </ul>
                 </div>
 
+                <div>
+                    <label data-i18n="report_label_desc" class="block font-semibold mb-1">Keterangan
+                        (Koreksi/Penambahan)</label>
+                    <textarea id="report-desc" required rows="4" class="form-control resize-none"
+                        data-i18n-placeholder="report_placeholder_desc"
+                        placeholder="Sebutkan kata yang salah dan perbaikannya..."></textarea>
+                </div>
+
                 <div class="mt-2 flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800 shrink-0">
                     <button type="button" onclick="toggleReportModal(false)" data-i18n="btn_cancel"
                         class="px-5 py-2 rounded-lg font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Batal</button>
@@ -1235,25 +1259,6 @@
 </ul>
 </div>
 
-<div>
-    <label data-i18n="report_label_desc" class="block font-semibold mb-1">Keterangan
-        (Koreksi/Penambahan)</label>
-    <textarea id="report-desc" required rows="4" class="form-control resize-none"
-        data-i18n-placeholder="report_placeholder_desc"
-        placeholder="Sebutkan kata yang salah dan perbaikannya..."></textarea>
-</div>
-
-<div class="mt-2 flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800 shrink-0">
-    <button type="button" onclick="toggleReportModal(false)" data-i18n="btn_cancel"
-        class="px-5 py-2 rounded-lg font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Batal</button>
-    <button type="submit"
-        class="px-5 py-2 rounded-lg font-semibold bg-serumpun-dark hover:bg-serumpun-middark shadow-md transition-colors flex items-center gap-2">
-        <i data-lucide="send" class="w-4 h-4"></i>
-        <span data-i18n="btn_send_report">Kirim Laporan</span>
-    </button>
-</div>
-</form>
-</div>
 </div>
 
 </body>

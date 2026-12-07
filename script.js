@@ -264,8 +264,11 @@ function toggleLegendCollapse() {
 function toggleDarkMode() {
     document.documentElement.classList.toggle('dark');
     const isDark = document.documentElement.classList.contains('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
     const icon = document.getElementById('theme-icon');
-    if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+    if (icon) {
+        icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+    }
     if (window.lucide) lucide.createIcons();
 }
 
@@ -708,6 +711,16 @@ async function loadLanguageJSON(langCode) {
 }
 
 async function fetchAndRenderDictionary() {
+    const languages = [...selectedLangs];
+
+    const results = await Promise.all(
+        languages.map(code => loadLanguageJSON(code))
+    );
+
+    currentDataMap = Object.fromEntries(
+        languages.map((code, index) => [code, results[index]])
+    );
+    
     currentDataMap = {};
     for (let code of selectedLangs) {
         currentDataMap[code] = await loadLanguageJSON(code);
