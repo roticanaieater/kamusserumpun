@@ -1,6 +1,7 @@
+// map.js
 async function loadNusantaraMap() {
-    const container = document.getElementById('map-container');
-    if (!container) return;
+    const mapContainer = document.getElementById('map-container');
+    if (!mapContainer) return;
 
     try {
         const response = await fetch('./assets/map/nusantara.svg');
@@ -9,36 +10,61 @@ async function loadNusantaraMap() {
         }
 
         const svgMarkup = await response.text();
-        container.innerHTML = svgMarkup;
+        mapContainer.innerHTML = svgMarkup;
 
-        const svgElement = container.querySelector('svg');
+        const svgElement = mapContainer.querySelector('svg');
         if (svgElement) {
-            svgElement.classList.add('nusantara-svg');
-            initMapEvents(svgElement);
+            svgElement.classList.add('nusantara-svg', 'w-full', 'h-auto');
         }
+
+        // Jalankan inisialisasi interaksi wilayah SETELAH SVG masuk ke DOM
+        initMapRegions();
+        syncSelectedRegions();
     } catch (err) {
         console.error('Kesalahan saat memuat peta Nusantara:', err);
+        mapContainer.innerHTML = `
+            <div class="p-8 text-center text-sm text-rose-500">
+                Gagal memuat peta. Pastikan halaman dijalankan melalui web server lokal (Laragon / Live Server), bukan file:// langsung.
+            </div>`;
     }
 }
 
-function initMapEvents(svgElement) {
-    // Pindahkan seluruh logika event click poligon, hover tooltip,
-    // pewarnaan kelompok bahasa, atau zoom/pan dari script.js ke sini
+function initMapRegions() {
+    const tooltip = document.getElementById('map-tooltip');
+    const tooltipIcon = document.getElementById('tooltip-icon');
+    const tooltipText = document.getElementById('tooltip-text');
+
+    document.querySelectorAll('.language-region').forEach(region => {
+        region.addEventListener('mouseenter', () => {
+            const langKey = region.getAttribute('data-lang');
+            const lang = typeof languageMap !== 'undefined' ? languageMap[langKey] : null;
+            if (lang && tooltip && tooltipIcon && tooltipText) {
+                tooltipIcon.innerHTML = lang.icon || (typeof icons !== 'undefined' ? icons.placeholder : '');
+                tooltipText.innerText = lang.name;
+                tooltip.classList.remove('hidden', 'opacity-0');
+            }
+        });
+
+        region.addEventListener('mousemove', (e) => {
+            if (tooltip) {
+                tooltip.style.left = e.clientX + 'px';
+                tooltip.style.top = e.clientY + 'px';
+            }
+        });
+
+        region.addEventListener('mouseleave', () => {
+            if (tooltip) tooltip.classList.add('hidden', 'opacity-0');
+        });
+    });
 }
 
-// Contoh struktur akhir di map.js
-document.addEventListener('DOMContentLoaded', async () => {
-    const mapContainer = document.getElementById('map-container');
-    if (!mapContainer) return;
+// Menjaga sinkronisasi jika user memilih bahasa dari dropdown sebelum SVG selesai dimuat
+function syncSelectedRegions() {
+    if (typeof selectedLangs === 'undefined') return;
+    selectedLangs.forEach(langCode => {
+        const el = document.getElementById(`island-${langCode}`);
+        if (el) el.classList.add('selected');
+    });
+}
 
-    try {
-        const res = await fetch('assets/map/nusantara.svg');
-        mapContainer.innerHTML = await res.text();
-
-        // Jalankan SETELAH elemen SVG masuk ke DOM:
-        applyLanguageGroupColors(); // 1. Pewarnaan kelompok bahasa
-        initMapInteractive();       // 2. Pan/drag, hover tooltip, & click poligon
-    } catch (err) {
-        console.error('Gagal memuat peta SVG:', err);
-    }
-});
+document.addEventListener('DOMContentLoaded', loadNusantaraMap);

@@ -35,8 +35,6 @@ function renderLanguagePickerDropdown() {
     const listContainer = document.getElementById('lang-picker-list');
     if (!listContainer || typeof languageMap === 'undefined') return;
 
-    listContainer.innerHTML = '';
-
     // Ambil seluruh bahasa yang terdaftar di languageMap
     const languages = Object.entries(languageMap).map(([code, data]) => ({
         code: code,
@@ -47,37 +45,37 @@ function renderLanguagePickerDropdown() {
     // Urutkan secara alfabetis berdasarkan nama bahasa
     languages.sort((a, b) => a.name.localeCompare(b.name, 'id'));
 
-    languages.forEach(lang => {
-        const isSelected = selectedLangs.includes(lang.code);
-        
-        let flagHtml = '';
-        if (lang.icon && (typeof icons === 'undefined' || lang.icon !== icons.placeholder)) {
-            flagHtml = `<span class="inline-block w-6 h-[18px] rounded-xs overflow-hidden shrink-0 shadow-[0_0_0_1px_rgba(0,0,0,0.1)] bg-slate-100 dark:bg-slate-800 flex items-center justify-center">${lang.icon}</span>`;
-        } else {
-            flagHtml = `<span class="inline-block w-6 h-[18px] rounded-xs overflow-hidden shrink-0 bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[10px] text-slate-500 font-bold">?</span>`;
-        }
+    listContainer.innerHTML = languages.map(lang => {
+    const isSelected = selectedLangs.includes(lang.code);
+    
+    let flagHtml = '';
+    if (lang.icon && (typeof icons === 'undefined' || lang.icon !== icons.placeholder)) {
+        flagHtml = `<span class="inline-flex w-6 h-[18px] rounded-xs overflow-hidden shrink-0 shadow-[0_0_0_1px_rgba(0,0,0,0.1)] bg-slate-100 dark:bg-slate-800 items-center justify-center">${lang.icon}</span>`;
+    } else {
+        flagHtml = `<span class="inline-flex w-6 h-[18px] rounded-xs overflow-hidden shrink-0 bg-slate-200 dark:bg-slate-700 items-center justify-center text-[10px] text-slate-500 font-bold">?</span>`;
+    }
 
-        const activeClass = isSelected
-            ? 'bg-amber-400/20 text-amber-700 dark:text-amber-300 font-bold'
-            : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/60 font-medium';
+    const activeClass = isSelected
+        ? 'bg-amber-400/20 text-amber-700 dark:text-amber-300 font-bold'
+        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/60 font-medium';
 
-        const checkIcon = isSelected 
-            ? `<i data-lucide="check" class="w-4 h-4 text-amber-500 stroke-[2.5]"></i>` 
-            : '';
+    const checkIcon = isSelected 
+        ? `<i data-lucide="check" class="w-4 h-4 text-amber-500 stroke-[2.5]"></i>` 
+        : '';
 
-        listContainer.innerHTML += `
-            <li onclick="handleSelectFromDropdown('${lang.code}')" 
-                data-lang-name="${lang.name.toLowerCase()}"
-                class="flex items-center justify-between px-2.5 py-2 rounded-xl cursor-pointer transition-colors text-xs select-none ${activeClass}">
-                <div class="flex items-center gap-2.5 truncate pr-2">
-                    ${flagHtml}
-                    <span class="truncate">${lang.name}</span>
-                </div>
-                <div class="shrink-0 flex items-center">
-                    ${checkIcon}
-                </div>
-            </li>`;
-    });
+    return `
+        <li onclick="handleSelectFromDropdown('${lang.code}')" 
+            data-lang-name="${lang.name.toLowerCase()}"
+            class="flex items-center justify-between px-2.5 py-2 rounded-xl cursor-pointer transition-colors text-xs select-none ${activeClass}">
+            <div class="flex items-center gap-2.5 truncate pr-2">
+                ${flagHtml}
+                <span class="truncate">${lang.name}</span>
+            </div>
+            <div class="shrink-0 flex items-center">
+                ${checkIcon}
+            </div>
+        </li>`;
+}).join('');
 
     updateLanguagePickerUI();
     if (window.lucide) lucide.createIcons();
@@ -720,11 +718,6 @@ async function fetchAndRenderDictionary() {
     currentDataMap = Object.fromEntries(
         languages.map((code, index) => [code, results[index]])
     );
-    
-    currentDataMap = {};
-    for (let code of selectedLangs) {
-        currentDataMap[code] = await loadLanguageJSON(code);
-    }
 
     const container = document.getElementById('dictionary-container');
     if (!container) return;

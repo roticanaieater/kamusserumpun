@@ -25,63 +25,63 @@ FONTS
   /* ==========================================
      COLORS: PALET ETNIS & WILAYAH
      ========================================== */
-  /* Hijau */
+ /* 1. Melayik-Chamik & Barito (Hijau) */
   --color-hijau-1: #17743f;
   --color-hijau-2: #3ba167;
   --color-hijau-3: #34cd73;
   --color-hijau-4: #4bff93;
   --color-hijau-5: #a8ffcb;
 
-  /* Biru */
-  --color-biru-1: #0000b0;
-  --color-biru-2: #0000ff;
-  --color-biru-3: #0055ff;
-  --color-biru-4: #00aaff;
-  --color-biru-5: #00d8ff;
-
-  /* Merah */
+  /* 2. Sumatra non-Melayik (Merah) */
   --color-merah-1: #800100;
   --color-merah-2: #c30001;
   --color-merah-3: #fd0002;
   --color-merah-4: #ff5555;
   --color-merah-5: #fcaeb3;
 
-  /* Kuning */
+  /* 3. Sulawesi Selatan (Biru) */
+  --color-biru-1: #0000b0;
+  --color-biru-2: #0000ff;
+  --color-biru-3: #0055ff;
+  --color-biru-4: #00aaff;
+  --color-biru-5: #00d8ff;
+
+  /* 4. Sunda-Jawa-Sumbawa (Kuning) */
   --color-kuning-1: #6f4200;
   --color-kuning-2: #a16300;
   --color-kuning-3: #de8900;
   --color-kuning-4: #ffc700;
   --color-kuning-5: #fffa00;
 
-  /* Ungu */
-  --color-ungu-1: #400068;
-  --color-ungu-2: #6a0dad;
-  --color-ungu-3: #9933ff;
-  --color-ungu-4: #bf80ff;
-  --color-ungu-5: #ebd4ff;
-
-  /* Toska */
-  --color-toska-1: #004444;
-  --color-toska-2: #007e7e;
-  --color-toska-3: #00b4b4;
-  --color-toska-4: #4de8e8;
-  --color-toska-5: #bdf7f7;
-
-  /* Oranye */
+  /* 5. Kalimantan Pedalaman (Oranye) */
   --color-oranye-1: #7c2500;
   --color-oranye-2: #b83d00;
   --color-oranye-3: #ff5e00;
   --color-oranye-4: #ff944d;
   --color-oranye-5: #ffd6b8;
 
-  /* Magenta */
+  /* 6. Sulawesi & Bima-Flores (Ungu) */
+  --color-ungu-1: #400068;
+  --color-ungu-2: #6a0dad;
+  --color-ungu-3: #9933ff;
+  --color-ungu-4: #bf80ff;
+  --color-ungu-5: #ebd4ff;
+
+  /* 7. Filipina-Sabah (Magenta) */
   --color-magenta-1: #63003b;
   --color-magenta-2: #9e005e;
   --color-magenta-3: #e60088;
   --color-magenta-4: #ff5cb8;
   --color-magenta-5: #ffc7e6;
 
-  /* Kelabu */
+  /* 8. Timor & Maluku (Toska) */
+  --color-toska-1: #004444;
+  --color-toska-2: #007e7e;
+  --color-toska-3: #00b4b4;
+  --color-toska-4: #4de8e8;
+  --color-toska-5: #bdf7f7;
+
+  /* 9. Halmahera-Papua Barat (Kelabu) */
   --color-kelabu-1: #1e293b;
   --color-kelabu-2: #475569;
   --color-kelabu-3: #64748b;
@@ -307,17 +307,18 @@ width: 3rem;
 SVG Map Styling
 ========================================================================== */
 .language-region {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
+  cursor: pointer;
+  transition: filter 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
 }
 
-.language-region path {
-    transition: fill 0.3s ease;
+.language-region:hover {
+  filter: brightness(2);
 }
 
-.language-region.selected path {
-    fill: #eab308 !important;
-    filter: drop-shadow(0 0 8px rgba(234, 179, 8, 0.5));
+.language-region.selected {
+  stroke: var(--map-selected-stroke);
+  stroke-width: 2.5px;
+  filter: brightness(2) drop-shadow(0 0 6px rgba(253, 228, 1, 0.7));
 }
 
 .map-bg {
@@ -328,3 +329,67 @@ SVG Map Styling
 .dark .map-bg {
     fill: #d7e3f0;
 }
+
+/* Mapping Kelas Rumpun ke Variabel :root */
+/* 1. Melayik-Chamik & Barito (Hijau) */
+.rumpun-hijau-1 { fill: var(--color-hijau-1); }
+.rumpun-hijau-2 { fill: var(--color-hijau-2); }
+.rumpun-hijau-3 { fill: var(--color-hijau-3); }
+.rumpun-hijau-4 { fill: var(--color-hijau-4); }
+.rumpun-hijau-5 { fill: var(--color-hijau-5); }
+
+/* 2. Sumatra non-Melayik (Merah) */
+.rumpun-merah-1 { fill: var(--color-merah-1); }
+.rumpun-merah-2 { fill: var(--color-merah-2); }
+.rumpun-merah-3 { fill: var(--color-merah-3); }
+.rumpun-merah-4 { fill: var(--color-merah-4); }
+.rumpun-merah-5 { fill: var(--color-merah-5); }
+
+/* 3. Sulawesi Selatan (Biru) */
+.rumpun-biru-1 { fill: var(--color-biru-1); }
+.rumpun-biru-2 { fill: var(--color-biru-2); }
+.rumpun-biru-3 { fill: var(--color-biru-3); }
+.rumpun-biru-4 { fill: var(--color-biru-4); }
+.rumpun-biru-5 { fill: var(--color-biru-5); }
+
+/* 4. Sunda-Jawa-Sumbawa (Kuning) */
+.rumpun-kuning-1 { fill: var(--color-kuning-1); }
+.rumpun-kuning-2 { fill: var(--color-kuning-2); }
+.rumpun-kuning-3 { fill: var(--color-kuning-3); }
+.rumpun-kuning-4 { fill: var(--color-kuning-4); }
+.rumpun-kuning-5 { fill: var(--color-kuning-5); }
+
+/* 5. Kalimantan Pedalaman (Oranye) */
+.rumpun-oranye-1 { fill: var(--color-oranye-1); }
+.rumpun-oranye-2 { fill: var(--color-oranye-2); }
+.rumpun-oranye-3 { fill: var(--color-oranye-3); }
+.rumpun-oranye-4 { fill: var(--color-oranye-4); }
+.rumpun-oranye-5 { fill: var(--color-oranye-5); }
+
+/* 6. Sulawesi & Bima-Flores (Ungu) */
+.rumpun-ungu-1 { fill: var(--color-ungu-1); }
+.rumpun-ungu-2 { fill: var(--color-ungu-2); }
+.rumpun-ungu-3 { fill: var(--color-ungu-3); }
+.rumpun-ungu-4 { fill: var(--color-ungu-4); }
+.rumpun-ungu-5 { fill: var(--color-ungu-5); }
+
+/* 7. Filipina-Sabah (Magenta) */
+.rumpun-magenta-1 { fill: var(--color-magenta-1); }
+.rumpun-magenta-2 { fill: var(--color-magenta-2); }
+.rumpun-magenta-3 { fill: var(--color-magenta-3); }
+.rumpun-magenta-4 { fill: var(--color-magenta-4); }
+.rumpun-magenta-5 { fill: var(--color-magenta-5); }
+
+/* 8. Timor & Maluku (Toska) */
+.rumpun-toska-1 { fill: var(--color-toska-1); }
+.rumpun-toska-2 { fill: var(--color-toska-2); }
+.rumpun-toska-3 { fill: var(--color-toska-3); }
+.rumpun-toska-4 { fill: var(--color-toska-4); }
+.rumpun-toska-5 { fill: var(--color-toska-5); }
+
+/* 9. Halmahera-Papua Barat (Kelabu) */
+.rumpun-kelabu-1 { fill: var(--color-kelabu-1); }
+.rumpun-kelabu-2 { fill: var(--color-kelabu-2); }
+.rumpun-kelabu-3 { fill: var(--color-kelabu-3); }
+.rumpun-kelabu-4 { fill: var(--color-kelabu-4); }
+.rumpun-kelabu-5 { fill: var(--color-kelabu-5); }
